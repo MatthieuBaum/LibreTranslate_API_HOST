@@ -23,7 +23,7 @@ RUN ./venv/bin/pip install Babel==2.12.1 && ./venv/bin/python scripts/compile_lo
 FROM python:3.11.11-slim-bullseye
 
 ARG with_models=true
-ARG models="fr,en,es"
+ARG models="en,fr,es"
 
 RUN addgroup --system --gid 1032 libretranslate && adduser --system --uid 1032 libretranslate && mkdir -p /home/libretranslate/.local && chown -R libretranslate:libretranslate /home/libretranslate/.local
 USER libretranslate
